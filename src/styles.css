@@ -1,0 +1,325 @@
+
+/* ──────────────────── Design Tokens ──────────────────── */
+:root {
+  /* Brand colors */
+  --primary:        #3b82f6;
+  --primary-dark:   #1e40af;
+  --primary-light:  #60a5fa;
+  --primary-pale:   #e0f2fe;
+
+  --accent:         #8b5cf6;
+  --accent-dark:    #6d28d9;
+  --accent-light:   #c4b5fd;
+
+  /* Status */
+  --success:        #10b981;
+  --success-bg:     #065f46;
+  --warning:        #f59e0b;
+  --warning-bg:     #422006;
+  --danger:         #ef4444;
+  --danger-bg:      #7f1d1d;
+  --danger-dark-bg: #991b1b;
+
+  /* Neutrals */
+  --text-primary:   #1e293b;
+  --text-secondary: #64748b;
+  --text-muted:     #94a3b8;
+  --text-light:     #e0e7ff;
+
+  /* Surfaces — light theme */
+  --surface:        #ffffff;
+  --surface-2:      #f8fafc;
+  --surface-3:      #f1f5f9;
+  --border:         #e2e8f0;
+  --border-strong:  #cbd5e1;
+
+  /* Status backgrounds — light */
+  --success-light:  rgba(16, 185, 129, 0.10);
+  --warning-light:  rgba(245, 158, 11, 0.10);
+  --danger-light:   rgba(239, 68, 68, 0.10);
+  --info-light:     rgba(59, 130, 246, 0.10);
+
+  /* Status text — light */
+  --success-text:   #047857;
+  --warning-text:   #b45309;
+  --danger-text:    #dc2626;
+  --info-text:      #1d4ed8;
+
+  /* Gradients */
+  --bg-gradient:    linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #ffffff 100%);
+  --hero-gradient:  linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --btn-gradient:   linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+
+  /* Spacing / Shape */
+  --radius-sm:  8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --shadow-sm:  0 2px 6px rgba(0,0,0,0.08);
+  --shadow-md:  0 4px 12px rgba(0,0,0,0.12);
+  --shadow-lg:  0 8px 32px rgba(59,130,246,0.18);
+}
+
+/* Global Styles */
+body { 
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; 
+  margin: 0;
+  background: var(--bg-gradient);
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+button { 
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+pre { 
+  white-space: pre-wrap; 
+}
+
+/* Card Shadows and Animations */
+.card {
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+}
+
+/* Gradient Text Utility */
+.gradient-text {
+  background: var(--btn-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass Morphism Effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Animated Gradient Background */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-bg {
+  background: linear-gradient(270deg, var(--primary), var(--primary-light), var(--accent-light));
+  background-size: 300% 300%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* Badge Styles */
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Link Hover Effects */
+a {
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+/* ──────────────────── Page Layout Helpers ──────────────────── */
+.page-wrapper {
+  min-height: 100vh;
+  background: var(--bg-gradient);
+  color: var(--text-primary);
+  padding: 30px;
+}
+
+.btn-primary-grad {
+  background: var(--btn-gradient);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 22px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-primary-grad:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+button { 
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+pre { 
+  white-space: pre-wrap; 
+}
+
+/* Card Shadows and Animations */
+.card {
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+}
+
+/* Gradient Text Utility */
+.gradient-text {
+  background: linear-gradient(135deg, #3b82f6 0%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass Morphism Effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  box-shadow: 0 4px 16px rgba(59, 130, 246, 0.1);
+}
+
+/* Animated Gradient Background */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-bg {
+  background: linear-gradient(270deg, #3b82f6, #60a5fa, #93c5fd);
+  background-size: 300% 300%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* Badge Styles */
+.badge {
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+/* Link Hover Effects */
+a {
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+a:hover {
+  opacity: 0.8;
+}
+
+
+/* Light Theme Card Helpers */
+.page-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.inner-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.alert-success-light {
+  background: rgba(16,185,129,0.10);
+  border: 1px solid #10b981;
+  border-radius: 10px;
+  color: #047857;
+  padding: 0.75rem 1rem;
+}
+
+.alert-danger-light {
+  background: rgba(239,68,68,0.10);
+  border: 1px solid #ef4444;
+  border-radius: 10px;
+  color: #dc2626;
+  padding: 0.75rem 1rem;
+}
+
+.alert-warning-light {
+  background: rgba(245,158,11,0.10);
+  border: 1px solid #f59e0b;
+  border-radius: 10px;
+  color: #b45309;
+  padding: 0.75rem 1rem;
+}
+
+.alert-info-light {
+  background: rgba(59,130,246,0.10);
+  border: 1px solid #3b82f6;
+  border-radius: 10px;
+  color: #1d4ed8;
+  padding: 0.75rem 1rem;
+}
